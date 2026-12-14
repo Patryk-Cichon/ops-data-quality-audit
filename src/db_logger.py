@@ -45,3 +45,30 @@ def log_missing_names(conn: sqlite3.Connection, df: pd.DataFrame) -> int:
     conn.executemany(insert_sql, rows_to_insert)
     conn.commit()
     return len(rows_to_insert)
+
+def log_reviews_without_playtime(conn: sqlite3.Connection, df: pd.DataFrame, min_reviews: int = 50) -> int:
+    """Wyszukuje tytuły z liczbą recenzji >= min_reviews i zerowym średnim czasem gry."""
+    total_reviews = df["Positive"] + df["Negative"]
+    anomaly_mask = (total_reviews >= min_reviews) & (df["Average playtime forever"] == 0)
+    anomaly_rows = df[anomaly_mask]
+
+    rows_to_insert = []
+    for _, row in anomaly_rows.iterrows():
+        rev_count = int(row["Positive"]) + int(row["Negative"])
+        rows_to_insert.append(
+            (
+                int(row["AppID"]),
+                "reviews_without_playtime",
+                "WARNING",
+                "Average playtime forever",
+                f"Recenzje: {rev_count} (Pos: {int(row['Positive'])}, Neg: {int(row['Negative'])}), Avg playtime: 0",
+            )
+        )
+
+    insert_sql = """
+    INSERT INTO data_quality_issues (app_id, rule_code, severity, column_name, details)
+    VALUES (?, ?, ?, ?, ?);
+    """
+    conn.executemany(insert_sql, rows_to_insert)
+    conn.commit()
+    return len(rows_to_insert)
