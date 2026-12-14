@@ -7,3 +7,4 @@ data/*.csv
 data/*.xlsx
 outputs/*.png
 outputs/*.csv
+data/*.db
