@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-csv_path = Path(__file__).resolve().parent.parent / "data" / "games.csv"
+csv_path = Path(__file__).resolve().parents[2] / "data" / "games.csv"
 df = pd.read_csv(csv_path, nrows=10)
 
 print("Liczba kolumn:", len(df.columns))

@@ -25,7 +25,7 @@ def check_release_dates(df: pd.DataFrame) -> pd.DataFrame:
     return problematic
 
 def main() -> None:
-    base_dir = Path(__file__).resolve().parent.parent
+    base_dir = Path(__file__).resolve().parents[2]
     csv_path = base_dir / "data" / "games.csv"
 
     df = load_sample_data(csv_path, nrows=30000)

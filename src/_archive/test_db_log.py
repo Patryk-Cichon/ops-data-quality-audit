@@ -10,7 +10,7 @@ from db_logger import (
 
 
 def main() -> None:
-    base_dir = Path(__file__).resolve().parent.parent
+    base_dir = Path(__file__).resolve().parents[2]
     csv_path = base_dir / "data" / "games.csv"
     db_path = base_dir / "data" / "audit.db"
 
