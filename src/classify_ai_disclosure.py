@@ -16,10 +16,6 @@ def main() -> None:
     print(f"Z opisem:             {filled}")
     print(f"Bez opisu (puste):    {empty}")
 
-
-from pathlib import Path
-import pandas as pd
-
 CATEGORIES = {
     "art_visuals": r"art|artwork|visual|sprite|texture|illustration|concept|image|background|portrait|logo|poster|interface",
     "text_story": r"story|script|dialogue|narrative|text|writing|translation|lore|quest|locali[sz]ation",
